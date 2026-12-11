@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215919-8A37-StateIndependentContextualityOfIdenticalParticles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every single-particle dimension $d\\ge 3$ and every boson number $N>1$, does there exist a finite mode measurement scenario that exhibits state-independent contextuality? For fermions, does such a scenario exist for every $d\\ge 4$ and every $1<N<d-1$? The scenario may depend on the particle statistics, $d$, and $N$. In each case the same scenario and the same witness must work for every state in the sector with exactly $N$ particles.",
+          "title": "Kurzyński’s question on state-independent contextuality for identical particles in arbitrary dimension",
+          "value": "Determine whether a finite occupation measurement scenario can witness contextuality for every state at each allowed dimension and particle number, for both bosons and fermions."
+        },
+        "zh": {
+          "statement": "对任意单粒子维数 $d\\ge 3$ 和任意玻色子数 $N>1$，是否都存在一个呈现态无关情境性的有限模测量情景？对于费米子，对任意 $d\\ge 4$ 和任意满足 $1<N<d-1$ 的粒子数，是否都存在这样的情景？情景可以依赖粒子统计类型、$d$ 和 $N$。对每一组参数，同一情景和同一见证须适用于恰有 $N$ 个粒子的扇区中的所有态。",
+          "title": "库尔任斯基关于任意维数中全同粒子的态无关情境性问题",
+          "value": "判定在玻色子和费米子各自允许的每一组维数和粒子数下，是否都能用有限的占据数测量情景见证所有态的情境性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paweł Kurzyński"
+        ],
+        "locator": "Page five of the first preprint, first question under Major open problems. The two forms of state-independent contextuality are described on page one, and the occupation rule is stated on page two in Equation One.",
+        "path": "README.md",
+        "prior_credit": "Paweł Kurzyński posed the question in the first preprint and defined the identical-particle occupation model.",
+        "revision": "b33efd19d5076ba0e73745bc66e4043a7112070f",
+        "sha256": "34c6202b4a3339ce08a16299f2115e7d9944a0faf89260f05dce77112c1e43ac"
+      },
+      "state": "preparing",
+      "target_digest": "6a7fdc56a2ee8cf8d1cd92db531006e25b29d236557982dd00fcf38b61ca8e08"
+    }
+  }
 }
