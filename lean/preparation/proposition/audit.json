@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension three and particle count two are included, and boson count has no upper cutoff relative to dimension.",
+      "clause": "boson-parameter-range",
+      "conclusion": "Each eligible parameter pair must admit one finite scenario with a uniform state-independent witness.",
+      "definitions": "Dimension is the number of slots in a single-particle orthonormal basis, and the false indicator selects bosonic statistics.",
+      "dependencies": "This branch uses the same finite-scenario witness definition with bosonic exchange symmetry and natural occupations.",
+      "hypotheses": "The only numerical premises in this branch are the dimension lower bound and the strict particle-count lower bound.",
+      "nonvacuity": "The universal parameter range contains dimension three and particle count two, and a bosonic sector is nonempty for every allowed pair.",
+      "quantifiers": "Every natural dimension of at least three and every natural particle count greater than one is quantified universally.",
+      "scope_and_credit": "Paweł Kurzyński states this problem in the first question under Major open problems on page five of his first preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension four, particle count two is included. Full filling and the one-hole sector are excluded by the stated upper bound.",
+      "clause": "fermion-parameter-range",
+      "conclusion": "Each eligible fermionic parameter pair must admit one finite scenario with a uniform state-independent witness.",
+      "definitions": "The true indicator selects fermionic statistics, and adding one to particle count is the natural-number form of the strict upper bound.",
+      "dependencies": "This branch uses the same scenario definition with antisymmetric states and with occupation at most one in each mode.",
+      "hypotheses": "All three hypotheses are retained, namely the dimension lower bound and both strict inequalities on particle count.",
+      "nonvacuity": "The domain contains dimension four with two particles, and the alternating tensor sector has a normalized basis state throughout the domain.",
+      "quantifiers": "Every natural dimension of at least four and every natural particle count strictly between one and dimension minus one is quantified universally.",
+      "scope_and_credit": "Paweł Kurzyński states this problem in the first question under Major open problems on page five of his first preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness may vary with dimension and particle count. A state-by-state choice would reverse the relevant quantifier order.",
+      "clause": "uniform-scenario-and-witness",
+      "conclusion": "After a scenario and witness are fixed, strict violation must hold for every state of the designated sector.",
+      "definitions": "A witness consists of real coefficients indexed by the context and its occupation outcome and of a single real bound.",
+      "dependencies": "The shared conclusion is spelled out by the classical bound and quantum lower inequality in the later conjunctions of the same definition.",
+      "hypotheses": "The same set of modes, family of contexts and coefficients are used in both the deterministic bound and the quantum violation.",
+      "nonvacuity": "The target requires positive finite scenario sizes and tests the witness on a nonempty normalized quantum sector.",
+      "quantifiers": "The existential scenario, coefficients and bound are chosen after statistics, dimension and particle count and before universal quantification over assignments and states.",
+      "scope_and_credit": "This is uniform state independence as described on page one and requested for both statistics on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The membership condition permits modes shared by more than two contexts. Different orderings of one basis have equal ranges.",
+      "clause": "finite-mode-geometry",
+      "conclusion": "The existential measurement arrangement consists of complete orthogonal contexts, with each mode belonging to two or more distinct contexts.",
+      "definitions": "Modes are distinct rays represented by unit vectors. Each set of basis rays is a context, independent of its chosen ordering.",
+      "dependencies": "The geometry uses the standard Hermitian inner product in complex single-particle coordinates and finite ranges of context maps.",
+      "hypotheses": "The inner-product condition makes the dimension-many vectors an orthonormal basis. Nonproportionality and unequal context ranges enforce distinctness.",
+      "nonvacuity": "Positive counts disallow an empty test. Each mode is used and consequently has norm one by a context diagonal identity.",
+      "quantifiers": "There are finitely many modes and contexts. Orthogonality covers all slots of every context, and incidence is required for every mode.",
+      "scope_and_credit": "The finite repeated-mode model appears in the abstract, and the resolution of identity appears in the general model and Equation One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero occupation is allowed. Nonnegative counts and the per-context total already bound each occupation by particle count.",
+      "clause": "occupation-assignments",
+      "conclusion": "The implication tests precisely the admissible global noncontextual assignments in the witness comparison.",
+      "definitions": "Bosons take nonnegative integer occupations. With the fermionic indicator true, an upper bound of one gives exactly zero or one.",
+      "dependencies": "Global mode indices implement equality of the value on a mode across every context where it is measured.",
+      "hypotheses": "For an assignment to be admissible, its occupations must sum to the fixed particle number separately in every context.",
+      "nonvacuity": "Absence of admissible global assignments is a meaningful Kochen–Specker case, and the all-state quantum requirement still applies.",
+      "quantifiers": "The same natural-valued function ranges over all candidate occupations and supplies each context through its indexed modes.",
+      "scope_and_credit": "Kurzyński’s page one noncontextuality assumption and page two Equation One specify these occupation rules.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated single-particle labels are allowed for bosons and have zero amplitude for antisymmetric fermionic states.",
+      "clause": "born-probabilities-and-sectors",
+      "conclusion": "Summing squared amplitudes of all ordered outcomes with a given tuple gives its Born probability in the fixed-particle sector.",
+      "definitions": "An occupation tuple counts outcome entries. Each amplitude is the overlap with an ordered product of context basis vectors, using complex conjugation.",
+      "dependencies": "Product basis probabilities add over a fiber of the occupation map, so tuple multiplicities come from the sum without an extra normalization factor.",
+      "hypotheses": "The separate state test requires squared norm one and symmetry under each particle swap for bosons or sign reversal for fermions.",
+      "nonvacuity": "The bosonic sector contains a repeated basis tensor, and the fermionic sector contains the wedge of distinct basis vectors because its particle count is below the dimension.",
+      "quantifiers": "Amplitudes sum over all single-particle coordinate words, and all ordered basis outcomes of each context contribute in the quantum condition.",
+      "scope_and_credit": "This is the tensor-coordinate formulation of the boson and fermion occupation model used on pages one through four, including the joint outcomes of the Hardy examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An assignment may attain the bound exactly. Where no admissible assignment exists, the universal classical condition holds vacuously.",
+      "clause": "classical-bound",
+      "conclusion": "The sum of the selected scores is at most the bound. Convex averaging gives the same bound for arbitrary probabilistic mixtures.",
+      "definitions": "Restricting a global assignment to a context gives its occupation tuple in the order chosen for that context.",
+      "dependencies": "The expression uses one selected coefficient per context and nothing beyond the previously fixed global occupation function.",
+      "hypotheses": "The antecedent includes per-context conservation and the fermionic occupation constraint whenever that indicator is true.",
+      "nonvacuity": "In the empty-assignment case the quantum condition still requires an actual violation on a nonempty state sector.",
+      "quantifiers": "The weak bound is asserted for every admissible deterministic assignment, using the same coefficients and bound throughout.",
+      "scope_and_credit": "Page one gives the two forms of state independence, and pages one and two supply Kurzyński’s occupation model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the bound fails the quantum requirement. The strict inequality extends to finite spectral convex combinations in the same sector.",
+      "clause": "quantum-violation",
+      "conclusion": "The score is strictly greater than the classical bound for all pure states and therefore for all density matrices on this sector.",
+      "definitions": "The expected score weights each ordered product basis outcome by its squared amplitude, with a shared score for equal occupation tuples.",
+      "dependencies": "This term uses the same payoff and bound as the classical side and the Born probability obtained by grouping ordered outcomes.",
+      "hypotheses": "Normalization and the transposition rule select exactly the pure states of the appropriate particle statistics and number.",
+      "nonvacuity": "The bosonic sector contains a repeated basis tensor, and the fermionic sector contains the wedge of distinct basis vectors because its particle count is below the dimension.",
+      "quantifiers": "Every normalized pure state in the symmetric or antisymmetric fixed-particle sector must strictly exceed the chosen bound.",
+      "scope_and_credit": "Page one requires violation by every quantum state. The positive examples with selected states on pages three and four establish a separate state-dependent property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When assignments exist, the same format requires a genuine common classical bound and strict violation on the full quantum sector.",
+      "clause": "kochen-specker-case-and-mixtures",
+      "conclusion": "Constant one payoffs and a zero bound encode the contradiction case because the quantum score is the positive number of contexts.",
+      "definitions": "A Kochen–Specker configuration is represented by absence of admissible global assignments. Averaging the same linear expression handles mixtures.",
+      "dependencies": "Normalization in each orthonormal product basis gives total probability one, and finite-dimensional density states are spectral mixtures of pure states.",
+      "hypotheses": "Positive context count and normalized quantum outcome distributions hold for each chosen scenario even when the classical assignment set is empty.",
+      "nonvacuity": "The case split preserves a nonempty set of quantum states. Empty classical assignment sets are allowed by the source definition.",
+      "quantifiers": "The two universal tests cover all admissible classical assignments and all normalized pure states, with one pair of real witness data.",
+      "scope_and_credit": "Both the contradiction and inequality cases occur in the first-page introduction. The explicit joint occupation payoff keeps the source’s general inequality route.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7374cc848656e53eb846b42b41990919285ad1a21ada9cfac6d4401cef831a3c",
+  "repository": "lean4human/L4H-20261211-215919-8A37-StateIndependentContextualityOfIdenticalParticles",
+  "reviewer_operation": "site-review-t4uah3S_vTS1xh-K8LvSWToQcvYPglVyRskUj6lycdo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first question on page five is covered by both complete parameter branches plus the common scenario and witness clauses. The abstract and pages one and two fix the repeated orthogonal modes, common occupations and conservation rule. Page one provides both the contradiction and inequality formulations, and the frozen Born rule, pure-state quantification and convexity account for the full quantum sector. The separate page-four question fixes the eighteen-mode experiment and asks about one particle count.",
+  "source_digest": "34c6202b4a3339ce08a16299f2115e7d9944a0faf89260f05dce77112c1e43ac",
+  "target_id": "proposition"
+}
