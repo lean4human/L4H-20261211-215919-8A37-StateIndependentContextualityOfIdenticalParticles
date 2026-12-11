@@ -24,6 +24,30 @@
           "value": "判定在玻色子和费米子各自允许的每一组维数和粒子数下，是否都能用有限的占据数测量情景见证所有态的情境性。"
         }
       },
+      "review": {
+        "boundary_cases": "The least bosonic dimension and particle count are three and two. At the least fermionic dimension, four, only particle count two is allowed. No state at equality satisfies the quantum test.",
+        "correspondence": {
+          "conclusion": "For each allowable set of parameters, some finite scenario and one linear witness bound all admissible assignments from above and are strictly exceeded by every quantum state.",
+          "correspondence": "Each frozen quantifier and inequality has a direct Lean counterpart. Grouping ordered basis outcomes recovers the Born occupation probabilities and linearity extends the result from pure to mixed states.",
+          "definitions": "The model uses rays in the complex single-particle space, complete orthogonal mode contexts, context-independent occupations and Born probabilities in the fixed-particle sector.",
+          "hypotheses": "Bosonic dimension is at least three and particle count is greater than one. Fermionic dimension is at least four and particle count is strictly between one and dimension minus one.",
+          "reviewer": "site-review-t4uah3S_vTS1xh-K8LvSWToQcvYPglVyRskUj6lycdo",
+          "scope": "The target is the affirmative proposition posed on page five, with both particle statistics and parameter-dependent scenarios. Page four after Equation Twenty-Seven is Kurzyński’s separate question about a fixed eighteen-mode bosonic configuration.",
+          "source_statement": "Paweł Kurzyński states this problem in the first question under Major open problems on page five of his first preprint. It asks separately for bosons and fermions at every allowed dimension and particle count."
+        },
+        "dependencies": "Kurzyński’s first preprint supplies the problem and occupation constraints. The Lean target uses Mathlib and explicit finite tensor coordinates. The fixed eighteen-mode classification supplies no premise for this target.",
+        "domains": "Dimensions, particle counts and occupations are natural numbers. Mode coordinates and state amplitudes are complex. Payoff coefficients and their common bound are real.",
+        "evidence": {
+          "audit_sha256": "05c40b921a7dba14efa3ccbe3c361f8ec762501f020192ce02e65df862d2f7a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7374cc848656e53eb846b42b41990919285ad1a21ada9cfac6d4401cef831a3c"
+        },
+        "nonvacuity": "The bosonic sector contains a repeated basis tensor, and the fermionic sector contains the wedge of distinct basis vectors because its particle count is below the dimension. The scenario has positive mode and context counts. Empty assignment sets express an allowed Kochen–Specker contradiction.",
+        "preparer": "site-publication-b33efd19d5076ba0e73745bc66e4043a7112070f",
+        "reviewer": "site-review-t4uah3S_vTS1xh-K8LvSWToQcvYPglVyRskUj6lycdo",
+        "source_sha256": "34c6202b4a3339ce08a16299f2115e7d9944a0faf89260f05dce77112c1e43ac",
+        "target_digest": "6a7fdc56a2ee8cf8d1cd92db531006e25b29d236557982dd00fcf38b61ca8e08"
+      },
       "source": {
         "authors": [
           "Paweł Kurzyński"
@@ -34,7 +58,7 @@
         "revision": "b33efd19d5076ba0e73745bc66e4043a7112070f",
         "sha256": "34c6202b4a3339ce08a16299f2115e7d9944a0faf89260f05dce77112c1e43ac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6a7fdc56a2ee8cf8d1cd92db531006e25b29d236557982dd00fcf38b61ca8e08"
     }
   }

@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every single-particle dimension $d\\ge 3$ and every boson number $N>1$, does there exist a finite mode measurement scenario that exhibits state-independent contextuality?",
+      "id": "boson-parameter-range",
+      "lean_fragment": "(∀ d n : ℕ, 3 ≤ d → 1 < n → hasWitness false d n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For fermions, does such a scenario exist for every $d\\ge 4$ and every $1<N<d-1$?",
+      "id": "fermion-parameter-range",
+      "lean_fragment": "  (∀ d n : ℕ, 4 ≤ d → 1 < n → n + 1 < d → hasWitness true d n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The scenario may depend on the particle statistics, $d$, and $N$. In each case the same scenario and the same witness must work for every state in the sector with exactly $N$ particles.",
+      "id": "uniform-scenario-and-witness",
+      "lean_fragment": "  let hasWitness := fun (fermionic : Bool) (d n : ℕ) =>\n    ∃ (modeCount contextCount : ℕ)\n      (mode : Fin modeCount → Fin d → ℂ)\n      (context : Fin contextCount → Fin d → Fin modeCount)\n      (payoff : Fin contextCount → (Fin d → ℕ) → ℝ)\n      (bound : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The particles are identical and noninteracting. A mode is a one-dimensional subspace of the single-particle space $\\mathbb C^d$. Choose a finite collection of distinct modes and a finite family $\\mathcal C$ of distinct measurement contexts. Each context $C$ consists of $d$ modes forming an orthonormal basis when represented by unit vectors. Each mode belongs to at least two distinct contexts. The dimension $d$ is the dimension of the single-particle space.",
+      "id": "finite-mode-geometry",
+      "lean_fragment": "      0 < modeCount ∧ 0 < contextCount ∧\n      (∀ (c : Fin contextCount) (i j : Fin d),\n        slots.sum (fun k => star (mode (context c i) k) * mode (context c j) k) =\n          (if i = j then 1 else 0)) ∧\n      (∀ (a b : Fin modeCount) (z : ℂ),\n        (∀ k : Fin d, mode a k = z * mode b k) → a = b) ∧\n      (∀ c c' : Fin contextCount, c ≠ c' →\n        Set.range (context c) ≠ Set.range (context c')) ∧\n      (∀ m : Fin modeCount, ∃ c c' : Fin contextCount,\n        c ≠ c' ∧ m ∈ Set.range (context c) ∧ m ∈ Set.range (context c')) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A deterministic noncontextual assignment $v$ assigns one occupation number to each mode, shared across all contexts containing that mode. Bosonic values lie in $\\mathbb N_0$ and fermionic values lie in $\\{0,1\\}$. The conservation condition is $\\sum_{m\\in C}v(m)=N$ in every context $C$.",
+      "id": "occupation-assignments",
+      "lean_fragment": "      (∀ values : Fin modeCount → ℕ,\n        (fermionic = true → ∀ m, values m ≤ 1) →\n        (∀ c : Fin contextCount, slots.sum (fun i => values (context c i)) = n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p_\\rho(a\\mid C)$ be the Born probability of the occupation tuple $a$ when measuring $C$ in the state $\\rho$. The state space is the symmetric $N$-particle sector for bosons and the antisymmetric $N$-particle sector for fermions. State independence means that a single real linear inequality, specified by real coefficients $w_C(a)$ and bound $b$, satisfies both conditions below.",
+      "id": "born-probabilities-and-sectors",
+      "lean_fragment": "      let words : Finset (Fin n → Fin d) := Finset.univ\n      let occupation := fun (outcome : Fin n → Fin d) (i : Fin d) =>\n        (particles.filter (fun p => outcome p = i)).card\n      let amplitude := fun (state : (Fin n → Fin d) → ℂ)\n          (c : Fin contextCount) (outcome : Fin n → Fin d) =>\n        words.sum (fun coordinates =>\n          state coordinates * particles.prod (fun p =>\n            star (mode (context c (outcome p)) (coordinates p))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{C\\in\\mathcal C}w_C(v|_C)\\le b\\quad\\text{for every admissible assignment }v,\n$$",
+      "id": "classical-bound",
+      "lean_fragment": "        contexts.sum (fun c => payoff c (fun i => values (context c i))) ≤ bound)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{C\\in\\mathcal C}\\sum_a w_C(a)\\,p_\\rho(a\\mid C)>b\\quad\\text{for every quantum state }\\rho.\n$$",
+      "id": "quantum-violation",
+      "lean_fragment": "      (∀ state : (Fin n → Fin d) → ℂ,\n        words.sum (fun coordinates => Complex.normSq (state coordinates)) = 1 →\n        (∀ i j : Fin n, i ≠ j → ∀ coordinates : Fin n → Fin d,\n          state (coordinates ∘ Equiv.swap i j) =\n            (if fermionic then -(state coordinates) else state coordinates)) →\n        bound < contexts.sum (fun c => words.sum (fun outcome =>\n          payoff c (occupation outcome) * Complex.normSq (amplitude state c outcome))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $a$ ranges over the possible occupation tuples in $C$. The first condition also holds for any probability mixture of admissible assignments. A Kochen–Specker contradiction, in which there are no such assignments, is included by taking all coefficients equal to one and the bound equal to zero. A linear inequality holds for all quantum states strictly on the indicated side if it holds strictly there for every pure state.",
+      "id": "kochen-specker-case-and-mixtures",
+      "lean_fragment": "      (∀ values : Fin modeCount → ℕ,\n        (fermionic = true → ∀ m, values m ≤ 1) →\n        (∀ c : Fin contextCount, slots.sum (fun i => values (context c i)) = n) →\n        contexts.sum (fun c => payoff c (fun i => values (context c i))) ≤ bound) ∧\n      (∀ state : (Fin n → Fin d) → ℂ,\n        words.sum (fun coordinates => Complex.normSq (state coordinates)) = 1 →\n        (∀ i j : Fin n, i ≠ j → ∀ coordinates : Fin n → Fin d,\n          state (coordinates ∘ Equiv.swap i j) =\n            (if fermionic then -(state coordinates) else state coordinates)) →\n        bound < contexts.sum (fun c => words.sum (fun outcome =>\n          payoff c (occupation outcome) * Complex.normSq (amplitude state c outcome))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b33efd19d5076ba0e73745bc66e4043a7112070f",
+  "reading": {
+    "en": {
+      "contribution": "The formalization states the existence of a finite family of orthonormal mode contexts and one linear witness for each allowed choice of statistics, dimension and particle count. It covers both a Kochen–Specker contradiction and strict violation of a common classical bound.",
+      "credit": "Paweł Kurzyński proposed this question in the first preprint of Contextuality of Identical Particles, at the start of the major open problems on page five. He also introduced the occupation model for identical particles used in this statement.",
+      "motivation": "The paper asks whether mode occupations can expose contextuality uniformly across all states when the particle count is fixed. The question ranges over the allowed single-particle dimensions and particle counts for both statistics.",
+      "statement": "For every single-particle dimension $d\\ge 3$ and every boson number $N>1$, does there exist a finite mode measurement scenario that exhibits state-independent contextuality? For fermions, does such a scenario exist for every $d\\ge 4$ and every $1<N<d-1$? The scenario may depend on the particle statistics, $d$, and $N$. In each case the same scenario and the same witness must work for every state in the sector with exactly $N$ particles.",
+      "title": "Kurzyński’s question on state-independent contextuality for identical particles in arbitrary dimension"
+    },
+    "zh": {
+      "contribution": "形式化要求每组允许的粒子统计、维数与粒子数各有一族有限的正交模测量情境和一个统一线性见证。见证同时涵盖科亨—施佩克尔矛盾以及所有量子态严格超过共同经典界的情形。",
+      "credit": "帕韦乌·库尔任斯基在《全同粒子的情境性》第一版预印本第五页的「主要开放问题」开头提出此问，并在同一论文中建立这里采用的全同粒子占据模型。",
+      "motivation": "论文追问在固定粒子数下，模占据测量能否为扇区内的所有态见证情境性。问题覆盖玻色与费米统计各自允许的每个单粒子维数和粒子数。",
+      "statement": "对任意单粒子维数 $d\\ge 3$ 和任意玻色子数 $N>1$，是否都存在一个呈现态无关情境性的有限模测量情景？对于费米子，对任意 $d\\ge 4$ 和任意满足 $1<N<d-1$ 的粒子数，是否都存在这样的情景？情景可以依赖粒子统计类型、$d$ 和 $N$。对每一组参数，同一情景和同一见证须适用于恰有 $N$ 个粒子的扇区中的所有态。",
+      "title": "库尔任斯基关于任意维数中全同粒子的态无关情境性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215919-8A37-StateIndependentContextualityOfIdenticalParticles",
+  "review_scope": {
+    "boundary_cases": "The least bosonic dimension and particle count are three and two. At the least fermionic dimension, four, only particle count two is allowed. No state at equality satisfies the quantum test.",
+    "correspondence": {
+      "conclusion": "For each allowable set of parameters, some finite scenario and one linear witness bound all admissible assignments from above and are strictly exceeded by every quantum state.",
+      "correspondence": "Each frozen quantifier and inequality has a direct Lean counterpart. Grouping ordered basis outcomes recovers the Born occupation probabilities and linearity extends the result from pure to mixed states.",
+      "definitions": "The model uses rays in the complex single-particle space, complete orthogonal mode contexts, context-independent occupations and Born probabilities in the fixed-particle sector.",
+      "hypotheses": "Bosonic dimension is at least three and particle count is greater than one. Fermionic dimension is at least four and particle count is strictly between one and dimension minus one.",
+      "reviewer": "site-review-t4uah3S_vTS1xh-K8LvSWToQcvYPglVyRskUj6lycdo",
+      "scope": "The target is the affirmative proposition posed on page five, with both particle statistics and parameter-dependent scenarios. Page four after Equation Twenty-Seven is Kurzyński’s separate question about a fixed eighteen-mode bosonic configuration.",
+      "source_statement": "Paweł Kurzyński states this problem in the first question under Major open problems on page five of his first preprint. It asks separately for bosons and fermions at every allowed dimension and particle count."
+    },
+    "dependencies": "Kurzyński’s first preprint supplies the problem and occupation constraints. The Lean target uses Mathlib and explicit finite tensor coordinates. The fixed eighteen-mode classification supplies no premise for this target.",
+    "domains": "Dimensions, particle counts and occupations are natural numbers. Mode coordinates and state amplitudes are complex. Payoff coefficients and their common bound are real.",
+    "nonvacuity": "The bosonic sector contains a repeated basis tensor, and the fermionic sector contains the wedge of distinct basis vectors because its particle count is below the dimension. The scenario has positive mode and context counts. Empty assignment sets express an allowed Kochen–Specker contradiction.",
+    "preparer": "site-publication-b33efd19d5076ba0e73745bc66e4043a7112070f",
+    "reviewer": "site-review-t4uah3S_vTS1xh-K8LvSWToQcvYPglVyRskUj6lycdo",
+    "source_sha256": "34c6202b4a3339ce08a16299f2115e7d9944a0faf89260f05dce77112c1e43ac",
+    "target_digest": "6a7fdc56a2ee8cf8d1cd92db531006e25b29d236557982dd00fcf38b61ca8e08"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paweł Kurzyński"
+    ],
+    "locator": "Page five of the first preprint, first question under Major open problems. The two forms of state-independent contextuality are described on page one, and the occupation rule is stated on page two in Equation One.",
+    "path": "README.md",
+    "prior_credit": "Paweł Kurzyński posed the question in the first preprint and defined the identical-particle occupation model.",
+    "revision": "b33efd19d5076ba0e73745bc66e4043a7112070f",
+    "sha256": "34c6202b4a3339ce08a16299f2115e7d9944a0faf89260f05dce77112c1e43ac"
+  },
+  "source_digest": "34c6202b4a3339ce08a16299f2115e7d9944a0faf89260f05dce77112c1e43ac",
+  "sources": {
+    "README.md": {
+      "sha256": "34c6202b4a3339ce08a16299f2115e7d9944a0faf89260f05dce77112c1e43ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hasWitness := fun (fermionic : Bool) (d n : ℕ) =>\n    ∃ (modeCount contextCount : ℕ)\n      (mode : Fin modeCount → Fin d → ℂ)\n      (context : Fin contextCount → Fin d → Fin modeCount)\n      (payoff : Fin contextCount → (Fin d → ℕ) → ℝ)\n      (bound : ℝ),\n      let slots : Finset (Fin d) := Finset.univ\n      let particles : Finset (Fin n) := Finset.univ\n      let contexts : Finset (Fin contextCount) := Finset.univ\n      let words : Finset (Fin n → Fin d) := Finset.univ\n      let occupation := fun (outcome : Fin n → Fin d) (i : Fin d) =>\n        (particles.filter (fun p => outcome p = i)).card\n      let amplitude := fun (state : (Fin n → Fin d) → ℂ)\n          (c : Fin contextCount) (outcome : Fin n → Fin d) =>\n        words.sum (fun coordinates =>\n          state coordinates * particles.prod (fun p =>\n            star (mode (context c (outcome p)) (coordinates p))))\n      0 < modeCount ∧ 0 < contextCount ∧\n      (∀ (c : Fin contextCount) (i j : Fin d),\n        slots.sum (fun k => star (mode (context c i) k) * mode (context c j) k) =\n          (if i = j then 1 else 0)) ∧\n      (∀ (a b : Fin modeCount) (z : ℂ),\n        (∀ k : Fin d, mode a k = z * mode b k) → a = b) ∧\n      (∀ c c' : Fin contextCount, c ≠ c' →\n        Set.range (context c) ≠ Set.range (context c')) ∧\n      (∀ m : Fin modeCount, ∃ c c' : Fin contextCount,\n        c ≠ c' ∧ m ∈ Set.range (context c) ∧ m ∈ Set.range (context c')) ∧\n      (∀ values : Fin modeCount → ℕ,\n        (fermionic = true → ∀ m, values m ≤ 1) →\n        (∀ c : Fin contextCount, slots.sum (fun i => values (context c i)) = n) →\n        contexts.sum (fun c => payoff c (fun i => values (context c i))) ≤ bound) ∧\n      (∀ state : (Fin n → Fin d) → ℂ,\n        words.sum (fun coordinates => Complex.normSq (state coordinates)) = 1 →\n        (∀ i j : Fin n, i ≠ j → ∀ coordinates : Fin n → Fin d,\n          state (coordinates ∘ Equiv.swap i j) =\n            (if fermionic then -(state coordinates) else state coordinates)) →\n        bound < contexts.sum (fun c => words.sum (fun outcome =>\n          payoff c (occupation outcome) * Complex.normSq (amplitude state c outcome))))\n  (∀ d n : ℕ, 3 ≤ d → 1 < n → hasWitness false d n) ∧\n  (∀ d n : ℕ, 4 ≤ d → 1 < n → n + 1 < d → hasWitness true d n)\n",
+    "state": "preparing",
+    "target_digest": "6a7fdc56a2ee8cf8d1cd92db531006e25b29d236557982dd00fcf38b61ca8e08"
+  },
+  "target_id": "proposition"
+}
